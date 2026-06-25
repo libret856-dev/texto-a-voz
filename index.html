@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texto a Voz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Contenedor principal -->
+    <div class="container">
+
+        <!-- Encabezado -->
+        <header>
+            <h1>Texto a Voz</h1>
+            <p class="subtitle">Convierte texto en voz usando la API nativa del navegador</p>
+        </header>
+
+        <main>
+
+            <!-- Área de ingreso de texto -->
+            <div class="card">
+                <label for="text-input" class="label">Texto</label>
+                <textarea id="text-input" placeholder="Escribe o pega aquí el texto que quieras convertir a voz..." rows="6"></textarea>
+            </div>
+
+            <!-- Selector de voz -->
+            <div class="card">
+                <label for="voice-select" class="label">Voz</label>
+                <select id="voice-select">
+                    <option value="">-- Selecciona una voz --</option>
+                </select>
+            </div>
+
+            <!-- Controles deslizantes -->
+            <div class="card">
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <label for="rate">Velocidad: <span id="rate-value">1</span></label>
+                        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+                    </div>
+                    <div class="control-group">
+                        <label for="pitch">Tono: <span id="pitch-value">1</span></label>
+                        <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1">
+                    </div>
+                    <div class="control-group">
+                        <label for="volume">Volumen: <span id="volume-value">1</span></label>
+                        <input type="range" id="volume" min="0" max="1" step="0.1" value="1">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de estado y botones de control -->
+            <div class="card actions-card">
+                <div class="status-bar">
+                    <span class="status-indicator" id="status-indicator"></span>
+                    <span id="status-text">Detenido</span>
+                </div>
+                <div class="button-group">
+                    <button id="play-btn" class="btn btn-primary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                        Reproducir
+                    </button>
+                    <button id="pause-btn" class="btn btn-secondary" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                        Pausar
+                    </button>
+                    <button id="resume-btn" class="btn btn-secondary" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                        Reanudar
+                    </button>
+                    <button id="stop-btn" class="btn btn-danger" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="12" height="16"/></svg>
+                        Detener
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
